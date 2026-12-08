@@ -2,65 +2,71 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Task;
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
+use App\Models\Task;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $tasks = Task::where('user_id', Auth::id())
+            ->orderBy('deadline_at')
+            ->paginate(10);
+
+        return view('tasks.index', compact('tasks'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('tasks.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreTaskRequest $request)
     {
-        //
+        $data = $request->validated();
+        $data['user_id'] = Auth::id();
+        $data['completed_at'] = $data['status'] === 'selesai' ? now() : null;
+
+        Task::create($data);
+
+        return redirect()->route('tasks.index')->with('success', 'Tugas berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Task $task)
     {
-        //
+        Gate::authorize('view', $task);
+
+        return view('tasks.show', compact('task'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Task $task)
     {
-        //
+        Gate::authorize('update', $task);
+
+        return view('tasks.edit', compact('task'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateTaskRequest $request, Task $task)
     {
-        //
+        Gate::authorize('update', $task);
+
+        $data = $request->validated();
+        $data['completed_at'] = $data['status'] === 'selesai' ? ($task->completed_at ?? now()) : null;
+
+        $task->update($data);
+
+        return redirect()->route('tasks.index')->with('success', 'Tugas berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Task $task)
     {
-        //
+        Gate::authorize('delete', $task);
+
+        $task->delete();
+
+        return redirect()->route('tasks.index')->with('success', 'Tugas berhasil dihapus.');
     }
 }
