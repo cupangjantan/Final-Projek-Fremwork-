@@ -10,6 +10,43 @@
     </a>
 </div>
 
+<form method="GET" action="{{ route('tasks.index') }}" class="bg-white rounded shadow p-4 mb-4">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari judul atau deskripsi"
+               class="rounded border border-gray-300 px-3 py-2 lg:col-span-2">
+
+        <select name="priority" class="rounded border border-gray-300 px-3 py-2">
+            <option value="">Semua prioritas</option>
+            @foreach (['rendah', 'sedang', 'tinggi'] as $p)
+                <option value="{{ $p }}" @selected(request('priority') === $p)>{{ ucfirst($p) }}</option>
+            @endforeach
+        </select>
+
+        <select name="status" class="rounded border border-gray-300 px-3 py-2">
+            <option value="">Semua status</option>
+            @foreach (['belum', 'dikerjakan', 'selesai'] as $s)
+                <option value="{{ $s }}" @selected(request('status') === $s)>{{ ucfirst($s) }}</option>
+            @endforeach
+        </select>
+
+        <div class="flex gap-2">
+            <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Cari</button>
+            <a href="{{ route('tasks.index') }}" class="px-4 py-2 rounded border">Reset</a>
+        </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-3 mt-3 lg:w-2/5">
+        <div>
+            <label class="block text-xs text-gray-500 mb-1">Deadline dari</label>
+            <input type="date" name="from" value="{{ request('from') }}" class="w-full rounded border border-gray-300 px-3 py-2">
+        </div>
+        <div>
+            <label class="block text-xs text-gray-500 mb-1">Deadline sampai</label>
+            <input type="date" name="to" value="{{ request('to') }}" class="w-full rounded border border-gray-300 px-3 py-2">
+        </div>
+    </div>
+</form>
+
 <div class="bg-white rounded shadow overflow-x-auto">
     <table class="w-full text-sm">
         <thead class="bg-gray-50 text-left">
@@ -22,6 +59,14 @@
             </tr>
         </thead>
         <tbody>
+            @php
+                $warna = [
+                    'rendah' => 'bg-gray-200 text-gray-700',
+                    'sedang' => 'bg-yellow-100 text-yellow-800',
+                    'tinggi' => 'bg-red-100 text-red-700',
+                ];
+            @endphp
+
             @forelse ($tasks as $task)
                 <tr class="border-t">
                     <td class="p-3">
@@ -36,9 +81,6 @@
                         @endif
                     </td>
                     <td class="p-3">
-                        @php
-                            $warna = ['rendah' => 'bg-gray-200 text-gray-700', 'sedang' => 'bg-yellow-100 text-yellow-800', 'tinggi' => 'bg-red-100 text-red-700'];
-                        @endphp
                         <span class="rounded px-2 py-0.5 text-xs {{ $warna[$task->priority] }}">{{ ucfirst($task->priority) }}</span>
                     </td>
                     <td class="p-3">{{ ucfirst($task->status) }}</td>
@@ -54,7 +96,13 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="p-6 text-center text-gray-500">Belum ada tugas.</td>
+                    <td colspan="5" class="p-6 text-center text-gray-500">
+                        @if (request()->hasAny(['search', 'priority', 'status', 'from', 'to']))
+                            Tidak ada tugas yang cocok dengan filter.
+                        @else
+                            Belum ada tugas.
+                        @endif
+                    </td>
                 </tr>
             @endforelse
         </tbody>
