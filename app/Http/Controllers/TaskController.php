@@ -7,16 +7,19 @@ use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Task;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $tasks = Task::where('user_id', Auth::id())
-            ->orderBy('deadline_at')
-            ->paginate(10);
+        ->filter($request->only(['search', 'priority', 'status', 'from', 'to']))
+        ->orderBy('deadline_at')
+        ->paginate(10)
+        ->withQueryString();
 
-        return view('tasks.index', compact('tasks'));
+    return view('tasks.index', compact('tasks'));
     }
 
     public function create()
