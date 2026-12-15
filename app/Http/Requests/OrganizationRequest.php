@@ -9,9 +9,10 @@ class OrganizationRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // otorisasi ditangani OrganizationPolicy di controller
-    }
+        $organization = $this->route('organization'); // null saat store
 
+        return $organization ? $this->user()->can('update', $organization) : true;
+    }
     public function rules(): array
     {
         return [
