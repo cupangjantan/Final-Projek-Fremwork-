@@ -105,4 +105,35 @@ class TaskTest extends TestCase
         $this->actingAs($user)->get('/tasks?search=Beta')
             ->assertSee('Beta')->assertDontSee('Alpha');
     }
+
+        public function test_user_can_update_own_task(): void
+    {
+        $user = User::factory()->create();
+        $task = Task::factory()->create(['user_id' => $user->id, 'status' => 'belum']);
+
+        $this->actingAs($user)
+            ->put("/tasks/{$task->id}", $this->payload([
+                'title'  => 'Judul Baru',
+                'status' => 'selesai',
+            ]))
+            ->assertRedirect(route('tasks.index'));
+
+        $task->refresh();
+        $this->assertSame('Judul Baru', $task->title);
+        $this->assertSame('selesai', $task->status);
+        $this->assertNotNull($task->completed_at);
+    }
+
+    public function test_user_cannot_update_another_users_task(): void
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $task  = Task::factory()->create(['user_id' => $owner->id, 'title' => 'Asli']);
+
+        $this->actingAs($other)
+            ->put("/tasks/{$task->id}", $this->payload(['title' => 'Diubah Orang Lain']))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('tasks', ['id' => $task->id, 'title' => 'Asli']);
+    }
 }
