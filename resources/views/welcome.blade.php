@@ -38,6 +38,7 @@
         .note { margin-top:18px; font-weight:600; font-size:15px; }
 
         /* Kartu melayang */
+        .cards { display:contents; }
         .float { position:absolute; z-index:1; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; width:230px;
                  box-shadow:0 18px 50px rgba(20,20,40,.12); animation:drift 9s ease-in-out infinite; }
         .float small { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
@@ -70,18 +71,20 @@
         .final .cta { justify-content:center; }
         footer { border-top:1px solid var(--line); padding:28px 40px; text-align:center; color:var(--muted); font-size:14px; }
 
-        @media (max-width:900px) {
+        @media (max-width:1100px) {
             .links { display:none; }
-            .hero { padding:120px 20px 60px; }
-            h1 { flex-direction:column; }
+            .hero { min-height:auto; padding:120px 24px 60px; }
+            h1 { flex-direction:column; font-size:clamp(44px,12vw,110px); }
             h1 span:last-child { text-align:left; }
-            .lede { position:relative; left:0; bottom:0; margin-top:300px; }
-            .float { width:190px; }
-            .f1 { left:2%; top:34%; } .f2 { right:2%; left:auto; top:42%; } .f3 { left:20%; top:52%; } .f4,.f5 { display:none; }
+            .cards { display:flex; flex-wrap:wrap; gap:16px; margin:44px 0 36px; }
+            .float { position:relative; left:auto; right:auto; top:auto; width:calc(50% - 8px); min-width:180px; animation-duration:11s; }
+            .f1 { transform:rotate(-4deg); } .f2 { transform:rotate(3deg); } .f3 { transform:rotate(-2deg); } .f4 { transform:rotate(4deg); }
+            .f5 { display:none; }
+            .lede { position:static; max-width:420px; }
             .steps { grid-template-columns:1fr 1fr; }
-            section { padding:80px 20px; }
+            section { padding:80px 24px; }
         }
-        @media (max-width:520px) { .steps { grid-template-columns:1fr; } .actions .signin { display:none; } }
+        @media (max-width:520px) { .steps { grid-template-columns:1fr; } .actions .signin { display:none; } .float { width:100%; } }
         @media (prefers-reduced-motion:reduce) { .float { animation:none; } html { scroll-behavior:auto; } }
     </style>
 </head>
@@ -112,11 +115,13 @@
             <span>Sekarang atur<br>(rapi)</span>
         </h1>
 
+        <div class="cards">
         <div class="float f1"><small>Senin · Ruang B2</small><b>Pemrograman Web</b><br><em>08:00 – 10:00</em></div>
         <div class="float f2 bad"><small>Agenda · BEM</small><b>Rapat evaluasi</b><br><em>Bentrok dengan kuliah</em></div>
         <div class="float f3"><small>Tugas · Deadline besok</small><b>Laporan praktikum</b><br><em>Prioritas tinggi</em></div>
         <div class="float f4"><small>Pengingat H-1</small><b>Kumpulkan laporan</b><br><em>23:59</em></div>
         <div class="float f5"><small>7 hari ke depan</small><b>9 kegiatan</b><br><em>1 bentrok</em></div>
+        </div>
 
         <div class="lede">
             <p>KampusKu menyatukan jadwal kuliah, tugas, dan agenda organisasi dalam satu dashboard.</p>
