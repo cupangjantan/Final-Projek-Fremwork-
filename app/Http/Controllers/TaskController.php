@@ -5,26 +5,29 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Task;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Http\Request;
+use App\Models\Course;
 
 class TaskController extends Controller
 {
     public function index(Request $request)
     {
         $tasks = Task::where('user_id', Auth::id())
-        ->filter($request->only(['search', 'priority', 'status', 'from', 'to']))
-        ->orderBy('deadline_at')
-        ->paginate(10)
-        ->withQueryString();
+            ->filter($request->only(['search', 'priority', 'status', 'from', 'to']))
+            ->orderBy('deadline_at')
+            ->paginate(10)
+            ->withQueryString();
 
-    return view('tasks.index', compact('tasks'));
+        return view('tasks.index', compact('tasks'));
     }
 
     public function create()
     {
-        return view('tasks.create');
+       $courses = Course::where('user_id', Auth::id())->orderBy('name')->get();
+
+        return view('tasks.create', compact('courses'));
     }
 
     public function store(StoreTaskRequest $request)
@@ -49,7 +52,9 @@ class TaskController extends Controller
     {
         Gate::authorize('update', $task);
 
-        return view('tasks.edit', compact('task'));
+        $courses = Course::where('user_id', Auth::id())->orderBy('name')->get();
+
+        return view('tasks.edit', compact('task', 'courses'));
     }
 
     public function update(UpdateTaskRequest $request, Task $task)

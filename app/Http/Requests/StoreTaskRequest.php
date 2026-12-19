@@ -17,7 +17,7 @@ class StoreTaskRequest extends FormRequest
         return [
             'title'       => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'course_id'   => ['nullable', 'integer'],
+            'course_id'   => ['nullable', Rule::exists('courses', 'id')->where('user_id', $this->user()->id)],
             'deadline_at' => ['required', 'date'],
             'est_minutes' => ['nullable', 'integer', 'min:1'],
             'priority'    => ['required', Rule::in(['rendah', 'sedang', 'tinggi'])],

@@ -94,8 +94,11 @@
             <x-responsive-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.*')">
                 {{ __('Tugas') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.*')">
-                {{ __('Tugas') }}
+            <x-responsive-nav-link :href="route('organizations.index')" :active="request()->routeIs('organizations.*')">
+                {{ __('Organisasi') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
+                {{ __('Agenda') }}
             </x-responsive-nav-link>
         </div>
 
