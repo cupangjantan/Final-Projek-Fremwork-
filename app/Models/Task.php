@@ -34,11 +34,10 @@ class Task extends Model
         return $this->hasMany(Reminder::class);
     }
 
-    // Enable after Galeh's Course model is merged:
-    // public function course(): BelongsTo
-    // {
-    //     return $this->belongsTo(Course::class);
-    // }
+        public function course(): BelongsTo
+    {
+        return $this->belongsTo(Course::class);
+    }
 
     public function isOverdue(): bool
     {
