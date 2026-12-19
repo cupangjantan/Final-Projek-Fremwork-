@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ClassScheduleController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('courses', CourseController::class)->except(['show']);
     Route::resource('schedules', ClassScheduleController::class)->except(['show']);
     Route::resource('tasks', TaskController::class);
+    Route::resource('organizations', OrganizationController::class)->except('show');
+    Route::resource('events', EventController::class)->except('show');
 });
 
 require __DIR__.'/auth.php';

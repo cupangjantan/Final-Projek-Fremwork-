@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KampusKu — Sketsa Desain &amp; Alur</title>
+<style>
+:root{
+  --bg:#f5f6fa;--ink:#0f172a;--muted:#64748b;--soft:#f8fafc;
+  --line:#e2e8f0;--line2:#cbd5e1;
+  --primary:#4f46e5;--primary-soft:#eef2ff;
+  --blue:#2563eb;--blue-soft:#dbeafe;
+  --amber:#d97706;--amber-soft:#fef3c7;
+  --green:#059669;--green-soft:#d1fae5;
+  --purple:#7c3aed;--purple-soft:#ede9fe;
+  --red:#dc2626;--red-soft:#fee2e2;
+  --slate:#475569;--slate-soft:#f1f5f9;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 16px 40px rgba(15,23,42,.05);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4,h5{margin:0;line-height:1.25}
+p{margin:0}
+ul{margin:0;padding-left:18px}
+li+li{margin-top:4px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+
+/* ---------- cover ---------- */
+.cover{position:relative;overflow:hidden;background:radial-gradient(1000px 480px at 88% -12%,rgba(99,102,241,.19),transparent 62%),radial-gradient(760px 380px at -8% 112%,rgba(16,185,129,.14),transparent 60%),#fff;border-bottom:1px solid var(--line);padding:62px 0 44px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--primary)}
+.cover h1{font-size:clamp(44px,7vw,76px);font-weight:800;letter-spacing:-.045em;line-height:.96;margin:18px 0 16px}
+.cover h1 .dot{color:var(--primary)}
+.tagline{font-size:clamp(16px,2vw,21px);color:#334155;max-width:850px;line-height:1.5}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;color:#475569}
+.chip b{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#94a3b8}
+.cover-members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px;max-width:980px}
+.cover-members>div{background:rgba(255,255,255,.74);border:1px solid var(--line);border-radius:13px;padding:11px 14px}
+.cover-members b{display:block;font-size:12.5px}
+.cover-members span{font-size:11px;color:var(--muted)}
+.cover-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cover-links a{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--primary);background:#fff;border:1px solid #c7d2fe;border-radius:9px;padding:7px 12px}
+.cover-links a:hover{text-decoration:none;background:var(--primary-soft)}
+
+/* ---------- toc ---------- */
+.toc{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;align-items:center;gap:18px;padding-top:11px;padding-bottom:11px;overflow-x:auto;white-space:nowrap}
+.toc-brand{font-weight:800;font-size:13.5px;color:var(--ink);letter-spacing:-.01em}
+.toc a{font-size:11.5px;color:var(--slate);font-weight:700;flex:none}
+.toc a:hover{color:var(--primary);text-decoration:none}
+
+/* ---------- sections ---------- */
+.section{padding:58px 0 0}
+.section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+.kicker{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:27px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-family:ui-monospace,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.04em;margin-top:3px}
+.section-head h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.025em}
+.lead{font-size:13.5px;color:var(--muted);max-width:880px;margin-top:5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel-title{font-size:14px;letter-spacing:-.01em;margin-bottom:12px}
+.two-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.doc-callout{border-left:3px solid var(--primary);background:var(--primary-soft);border-radius:0 11px 11px 0;padding:12px 15px;font-size:12.5px;color:#3730a3}
+.doc-callout.warn{border-left-color:var(--amber);background:#fffbeb;color:#92400e}
+.doc-callout.ok{border-left-color:var(--green);background:#f0fdf4;color:#166534}
+.doc-table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.doc-table th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.doc-table td{padding:9px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top;color:#475569}
+.doc-table tr:last-child td{border-bottom:0}
+.doc-table td:first-child{color:var(--ink);font-weight:600}
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+
+/* ---------- principles ---------- */
+.principle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.principle{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.pnum{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-size:10.5px;font-weight:800;letter-spacing:.04em}
+.principle h3{font-size:14.5px;margin:11px 0 6px;letter-spacing:-.01em}
+.principle p{font-size:12.5px;color:var(--muted)}
+.principle .f{display:inline-block;margin-top:10px;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--primary)}
+.eq{display:inline-block;padding:1px 6px;border-radius:5px;background:var(--slate-soft);color:#334155;font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+
+/* ---------- swatches & components ---------- */
+.swatch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.swatch{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
+.swatch .box{width:38px;height:38px;border-radius:9px;border:1px solid rgba(15,23,42,.08);flex:none}
+.swatch b{display:block;font-size:11px;line-height:1.35}
+.swatch code{display:block;font-size:10px;color:var(--muted)}
+.comp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.comp{border:1px dashed var(--line2);border-radius:12px;padding:12px;background:#fcfcfd}
+.comp-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:800;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.label-dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;font-size:10px;color:var(--muted)}
+.label-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.mini-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.mini-cols h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:5px}
+.mini-cols p{font-size:12px;color:var(--slate)}
+
+/* ---------- sitemap ---------- */
+.sm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sm-group{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.sm-group h4{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:9px}
+.sm-link{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--slate-soft);border-radius:7px;padding:6px 8px;font-size:10.5px;color:#334155;margin-bottom:5px}
+.sm-link:last-child{margin-bottom:0}
+.sm-link span{font-size:9px;color:#94a3b8;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+
+/* ---------- buttons, badges, alerts ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line2);background:#fff;color:#334155;border-radius:8px;padding:6px 11px;font:inherit;font-size:11px;font-weight:700;line-height:1.3;white-space:nowrap;text-decoration:none;cursor:default}
+.btn:hover{text-decoration:none}
+.btn.p{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.d{background:var(--red);border-color:var(--red);color:#fff}
+.btn.o{color:var(--primary);border-color:#c7d2fe;background:var(--primary-soft)}
+.btn.sm{padding:4px 8px;font-size:10px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--primary)}
+.badge{display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;line-height:1.5;background:var(--slate-soft);color:var(--slate);white-space:nowrap;border:1px solid transparent}
+.badge.blue{background:var(--blue-soft);color:#1d4ed8}
+.badge.amber{background:var(--amber-soft);color:#92400e}
+.badge.green{background:var(--green-soft);color:#065f46}
+.badge.purple{background:var(--purple-soft);color:#5b21b6}
+.badge.red{background:var(--red-soft);color:#b91c1c}
+.badge.indigo{background:var(--primary-soft);color:#4338ca}
+.badge.outline{background:#fff;border-color:var(--line2);color:var(--slate)}
+.alert{display:flex;align-items:flex-start;gap:9px;border:1px solid #fecaca;background:#fef2f2;color:#991b1b;border-radius:10px;padding:9px 11px;font-size:11px;line-height:1.45}
+.alert .alert-ico{width:18px;height:18px;border-radius:50%;background:#fee2e2;color:var(--red);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:11px;flex:none;margin-top:1px}
+.alert .link{margin-left:auto;font-weight:800;color:inherit;white-space:nowrap}
+.alert.warn{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.alert.warn .alert-ico{background:#fef3c7;color:#b45309}
+.alert.info{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}
+.alert.info .alert-ico{background:#dbeafe;color:#1d4ed8}
+.alert.ok{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+.alert.ok .alert-ico{background:#dcfce7;color:#15803d}
+.link{color:var(--primary);font-weight:700}
+.danger-link{color:var(--red)}
+
+/* ---------- flow ---------- */
+.flow-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:16px}
+.flow-card:first-of-type{margin-top:0}
+.flow-card h3{font-size:16px;letter-spacing:-.01em}
+.flow-desc{font-size:12.5px;color:var(--muted);margin:4px 0 12px;max-width:900px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0;width:100%}
+.fnode{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 13px;font-size:11.5px;line-height:1.45;text-align:center;max-width:660px;width:100%}
+.fnode b{font-size:11.5px;display:block}
+.fnode small{display:block;font-size:10px;color:var(--muted);font-weight:400}
+.fnode.start{border-color:#a5b4fc;background:var(--primary-soft)}
+.fnode.decision{border-style:dashed;border-color:#f59e0b;background:#fffbeb}
+.fnode.danger{border-color:#fca5a5;background:#fef2f2}
+.fnode.ok{border-color:#86efac;background:#f0fdf4}
+.fnode.warn{border-color:#fcd34d;background:#fffbeb}
+.farrow{width:2px;height:18px;background:#94a3b8;position:relative;flex:none}
+.farrow::after{content:"";position:absolute;left:-4px;bottom:-4px;border:5px solid transparent;border-top-color:#94a3b8}
+.fbranches{display:flex;gap:16px;justify-content:center;width:100%;max-width:900px;align-items:flex-start;position:relative;padding-top:12px}
+.fbranches::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:#94a3b8}
+.fbranch{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;position:relative;padding-top:12px}
+.fbranch::before{content:"";position:absolute;top:0;left:50%;width:2px;height:12px;background:#94a3b8}
+.flabel{margin-bottom:6px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.flabel.bad{color:var(--red)}
+.flabel.good{color:var(--green)}
+.fbranch .fnode{max-width:none}
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phase{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.phase h4{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:10px}
+.phase h4 .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--primary-soft);color:var(--primary);font-size:9.5px;font-weight:800}
+.phase .fnode{max-width:none;font-size:10.5px;padding:7px 9px}
+.phase .farrow{height:14px}
+.formula{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.formula code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+.interval{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.interval-row{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--slate)}
+.interval-row .track{position:relative;flex:1;height:18px;background:repeating-linear-gradient(90deg,#f8fafc 0,#f8fafc 39px,#e2e8f0 39px,#e2e8f0 40px);border-radius:4px}
+.interval-row .seg{position:absolute;top:2px;height:14px;border-radius:4px;background:var(--blue)}
+.interval-row .seg.green{background:var(--green)}
+.interval-row .seg.amber{background:var(--amber)}
+.interval-row .seg.overlap{background:repeating-linear-gradient(45deg,#dc2626,#dc2626 4px,#f87171 4px,#f87171 8px)}
+.interval-row .txt{width:170px;flex:none}
+
+/* ---------- wireframe shell ---------- */
+.specimen{margin-top:34px}
+.specimen:first-of-type{margin-top:0}
+.screen-head{margin-bottom:12px}
+.feature-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.tag{display:inline-flex;align-items:center;border-radius:6px;padding:2px 7px;background:var(--primary-soft);color:#4338ca;font-size:9px;font-weight:800;letter-spacing:.04em}
+.screen-head h3{font-size:21px;letter-spacing:-.02em}
+.screen-head p{font-size:13px;color:var(--muted);max-width:900px;margin-top:5px}
+.wf-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.chrome{display:flex;align-items:center;gap:10px;background:#eef2f7;border-bottom:1px solid var(--line);padding:9px 13px}
+.chrome .dots{display:flex;gap:5px}
+.chrome .dots i{display:block;width:9px;height:9px;border-radius:50%;background:#cbd5e1}
+.chrome .url{flex:1;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:6px;color:#94a3b8;font-size:10px;padding:3px 9px;font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome .chrome-label{margin-left:auto;font-size:8.5px;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;font-weight:800;white-space:nowrap}
+.wf-app{display:flex;min-height:420px;background:#f8fafc;font-size:12px;color:var(--ink)}
+.wf-side{width:172px;flex:none;background:#fff;border-right:1px solid var(--line);padding:12px 9px;display:flex;flex-direction:column}
+.wf-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;padding:3px 6px 11px;letter-spacing:-.01em}
+.logo{width:22px;height:22px;border-radius:7px;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex:none}
+.wf-nav-label{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;font-weight:800;margin:10px 6px 4px}
+.wf-nav{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:7px;color:#475569;font-size:11px}
+.wf-nav .ic{width:10px;height:10px;border-radius:3px;background:#cbd5e1;flex:none}
+.wf-nav.active{background:var(--primary-soft);color:var(--primary);font-weight:800}
+.wf-nav.active .ic{background:var(--primary)}
+.wf-side .spacer{flex:1}
+.wf-divider{border-top:1px solid var(--line);margin:8px 0}
+.wf-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.wf-top{display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;gap:10px}
+.wf-title{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.wf-top-actions{display:flex;align-items:center;gap:8px}
+.wf-body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#475569;flex:none}
+.bell svg{width:13px;height:13px}
+.bell b{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:999px;background:var(--red);color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;padding:0 3px;line-height:1}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.card h4{font-size:12px;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.small{font-size:10px}
+.grid-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.grid-2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel-title-sm{font-size:14px;font-weight:800;letter-spacing:-.01em}
+
+/* ---------- dashboard pieces ---------- */
+.dash-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.greet{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+.stat .label{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;font-weight:800}
+.stat .value{font-size:20px;font-weight:800;line-height:1.2;margin:3px 0 1px;letter-spacing:-.02em}
+.stat .foot{font-size:9.5px;color:var(--muted)}
+.timeline{display:flex;flex-direction:column}
+.tl{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl .time{width:80px;flex:none;font-size:9.5px;font-weight:700;color:#334155;line-height:1.5}
+.tl .bar{width:4px;align-self:stretch;border-radius:4px;background:var(--blue);flex:none;min-height:26px}
+.tl .bar.amber{background:var(--amber)}
+.tl .bar.green{background:var(--green)}
+.tl .bar.purple{background:var(--purple)}
+.tl .bar.red{background:var(--red)}
+.tl .tbody{flex:1;min-width:0}
+.tl .tbody strong{font-size:11px}
+.tl .meta{font-size:9.5px;color:var(--muted)}
+.tl.conflict .meta{color:var(--red);font-weight:700}
+.rem{display:flex;align-items:flex-start;gap:7px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:10.5px}
+.rem:last-child{border-bottom:0}
+.rem .dot{width:6px;height:6px;border-radius:50%;background:var(--primary);flex:none;margin-top:4px}
+.rem .dot.read{background:#cbd5e1}
+.rem .rbody{flex:1;min-width:0}
+.rem .rbody strong{display:block;font-size:10.5px}
+.donut-row{display:flex;align-items:center;gap:14px}
+.donut{width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--green) 0 50%,var(--blue) 50% 60%,#e2e8f0 60% 100%);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.donut::before{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}
+.donut span{position:relative;font-size:15px;font-weight:800}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:10px;color:var(--slate)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.event-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.event{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+.event strong{font-size:10.5px}
+.event .meta{font-size:9px;color:var(--muted)}
+
+/* ---------- tables, filters, forms ---------- */
+.table-scroll{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:10.5px}
+.table th{font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;font-weight:800;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.table td{padding:8px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.table tr:last-child td{border-bottom:0}
+.table .name{font-weight:700;color:#1e293b}
+.table .sub{font-size:9px;color:var(--muted)}
+.table .actions{text-align:right;white-space:nowrap}
+.table .actions a{font-size:9.5px;font-weight:700;margin-left:8px}
+.cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;flex:none}
+.filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:7px}
+.filter{display:flex;flex-direction:column;gap:3px;font-size:9px;color:#64748b;font-weight:700}
+.control{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:6px 9px;font-size:10px;color:#334155;white-space:nowrap}
+.control.select::after{content:"▾";font-size:8px;color:#94a3b8}
+.control.grow{flex:1;min-width:150px}
+.control.placeholder{color:#94a3b8}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form-grid .span-2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-size:9.5px;font-weight:700;color:#475569}
+.field .req{color:var(--red)}
+.field .hint{font-size:9px;color:#94a3b8}
+.input{display:flex;align-items:center;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 9px;font-size:10.5px;color:#334155;min-height:30px;min-width:0}
+.input.area{min-height:58px;align-items:flex-start}
+.input.focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.input.error{border-color:var(--red);background:#fff5f5}
+.input .ph{color:#94a3b8}
+.err{font-size:9px;color:var(--red);font-weight:700}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#fff}
+.seg span{padding:6px 10px;font-size:9.5px;font-weight:700;color:#64748b;border-right:1px solid var(--line)}
+.seg span:last-child{border-right:0}
+.seg span.on{background:var(--primary-soft);color:var(--primary)}
+.seg span.on.high{background:var(--red-soft);color:#b91c1c}
+.swatches{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.swatches .s{width:22px;height:22px;border-radius:7px;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)}
+.swatches .s.on{border-color:var(--primary)}
+.breadcrumb{font-size:9.5px;color:#94a3b8;margin-bottom:3px}
+.breadcrumb b{color:#475569}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.page-head h3{font-size:16px;letter-spacing:-.01em}
+.page-head p{font-size:10px;color:var(--muted);margin-top:2px}
+.empty{border:1px dashed var(--line2);border-radius:11px;padding:22px;text-align:center;color:var(--muted);font-size:10.5px;background:#fcfcfd}
+.empty .empty-ico{width:30px;height:30px;margin:0 auto 8px;border-radius:10px;background:var(--slate-soft);display:flex;align-items:center;justify-content:center;color:#94a3b8;font-weight:800}
+.note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.note{padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.note h5{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:5px}
+.note p{font-size:11.5px;color:#475569}
+.note ul{padding-left:16px;font-size:11.5px;color:#475569}
+
+/* ---------- landing & auth ---------- */
+.landing{font-size:12px}
+.landing-nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);gap:10px}
+.landing-links{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#475569;flex-wrap:wrap}
+.landing-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:center;padding:30px 22px;background:linear-gradient(135deg,#eef2ff 0%,#fff 55%,#ecfdf5 100%)}
+.landing-hero h3{font-size:25px;line-height:1.12;letter-spacing:-.025em;margin:10px 0}
+.landing-hero p{font-size:11.5px;color:var(--muted);max-width:440px}
+.landing-cta{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.landing-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:9.5px;color:var(--slate)}
+.landing-points span::before{content:"✓";color:var(--green);font-weight:800;margin-right:4px}
+.mock-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;box-shadow:0 12px 30px rgba(15,23,42,.08)}
+.mock-top{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:8px}
+.mock-row{display:flex;gap:7px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:9.5px}
+.mock-row:last-child{border-bottom:0}
+.mock-row .bar{width:3px;height:24px;border-radius:3px;background:var(--blue);flex:none}
+.mock-row .bar.amber{background:var(--amber)}
+.mock-row .bar.green{background:var(--green)}
+.landing-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 22px;background:#fff}
+.landing-card{border:1px solid var(--line);border-radius:11px;padding:12px}
+.landing-card h4{font-size:12px;margin-bottom:4px}
+.landing-card p{font-size:10px;color:var(--muted)}
+.landing-card .ico{width:26px;height:26px;border-radius:8px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:12px;margin-bottom:8px}
+.auth{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-height:390px;font-size:11px}
+.auth-left{background:linear-gradient(150deg,#4f46e5,#312e81);color:#fff;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-left h3{font-size:22px;letter-spacing:-.02em;line-height:1.15;margin:14px 0 8px}
+.auth-left p{font-size:11px;color:rgba(255,255,255,.78);max-width:290px}
+.auth-left .brand{display:flex;align-items:center;gap:8px;font-weight:800}
+.auth-left .brand .logo{background:#fff;color:var(--primary)}
+.auth-left .quote{font-size:10px;color:rgba(255,255,255,.72);border-left:2px solid rgba(255,255,255,.35);padding-left:10px}
+.auth-right{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;background:#fff}
+.auth-right h3{font-size:19px;letter-spacing:-.02em}
+.auth-right .sub{font-size:10.5px;color:var(--muted);margin:4px 0 14px}
+.auth .field label{font-size:10px}
+.auth .input{font-size:11px;padding:8px 10px}
+.auth-row{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;color:var(--muted);margin:9px 0 12px}
+.auth .btn{width:100%;padding:8px 10px;font-size:11px}
+.auth-alt{text-align:center;font-size:10px;color:var(--muted);margin-top:12px}
+
+/* ---------- calendar ---------- */
+.cal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cal-title{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.cal-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip-group{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:#fff}
+.chip-group span{padding:5px 9px;font-size:9px;font-weight:700;color:#64748b;border-right:1px solid var(--line)}
+.chip-group span:last-child{border-right:0}
+.chip-group span.on{background:var(--primary-soft);color:var(--primary)}
+.legend-row{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:var(--slate);margin-top:9px}
+.legend-row i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.legend-row i.k{background:var(--blue)}
+.legend-row i.a{background:var(--green)}
+.legend-row i.t{background:var(--amber)}
+.legend-row i.b{background:#fff;border:1.5px solid var(--red)}
+.cal-scroll{overflow-x:auto}
+.cal{min-width:840px}
+.cal-head-row{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cal-head-row>div{padding:7px 6px;font-size:9px;font-weight:700;color:#64748b;text-align:center;border-left:1px solid #f1f5f9}
+.cal-head-row>div:first-child{border-left:0}
+.cal-head-row .today{color:var(--primary)}
+.cal-head-row .today b{display:block;font-size:11px}
+.cal-body{display:flex;background:#fff}
+.cal-hours{width:52px;flex:none;display:flex;flex-direction:column;height:420px;border-right:1px solid var(--line);background:#fff}
+.cal-hours span{height:30px;font-size:8px;color:#94a3b8;padding:2px 5px}
+.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1}
+.cal-daycol{position:relative;height:420px;border-left:1px solid #f1f5f9;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#f1f5f9 29px,#f1f5f9 30px)}
+.cal-daycol:first-child{border-left:0}
+.cal-block{position:absolute;left:3px;right:3px;border-radius:5px;padding:3px 5px;font-size:8.5px;line-height:1.25;overflow:hidden;color:#fff;background:var(--blue);border-left:3px solid rgba(255,255,255,.45)}
+.cal-block strong{display:block;font-size:8.5px}
+.cal-block.green{background:var(--green)}
+.cal-block.amber{background:var(--amber)}
+.cal-block.conflict{outline:2px solid var(--red);outline-offset:-1px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
+.cal-block.half{width:calc(50% - 4px)}
+.cal-block.right{left:auto;right:3px}
+.cal-block.late{background:repeating-linear-gradient(135deg,#fef3c7,#fef3c7 6px,#fde68a 6px,#fde68a 12px);color:#92400e;border-left-color:var(--red);outline:1px dashed var(--red)}
+.cal-note{font-size:9.5px;color:var(--muted)}
+
+/* ---------- org, detail, mobile ---------- */
+.org-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.org-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.org-card .org-bar{height:6px;background:var(--green)}
+.org-card .org-inner{padding:10px}
+.org-card h4{font-size:11.5px}
+.org-card .pos{font-size:9.5px;color:var(--muted);margin-top:2px}
+.org-card .count{font-size:9.5px;color:#475569;margin-top:8px;display:flex;align-items:center;gap:4px}
+.org-card .org-actions{margin-top:9px;display:flex;gap:8px;font-size:9px;font-weight:700}
+.org-add{border:1px dashed var(--line2);border-radius:11px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--muted);font-size:10px;background:#fcfcfd}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.detail-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.detail-title{font-size:16px;letter-spacing:-.01em}
+.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.meta-item{border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.meta-item .k{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;font-weight:800}
+.meta-item .v{font-size:10.5px;font-weight:600;margin-top:2px}
+.mobile-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;align-items:start}
+.phone{width:300px;margin:0 auto;background:#0f172a;border-radius:34px;padding:7px;box-shadow:var(--shadow)}
+.phone-inner{background:#f8fafc;border-radius:28px;overflow:hidden}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:9px 15px 5px;font-size:8.5px;font-weight:700;background:#fff}
+.phone-top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 12px 7px}
+.phone-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:9px;font-size:10px;min-height:540px}
+.phone-body .greet{font-size:14px}
+.phone-body .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.phone-body .stat{padding:8px}
+.phone-body .stat .value{font-size:16px}
+.phone-body .card{padding:9px}
+.phone-body .tl .time{width:62px;font-size:8.5px}
+.phone-body .tl .tbody strong{font-size:10px}
+.phone-nav{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);background:#fff;padding:8px 12px 10px;font-size:8px;color:#94a3b8}
+.phone-nav .active{color:var(--primary);font-weight:800}
+.phone-nav .fab{width:32px;height:32px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:-19px;box-shadow:0 6px 14px rgba(79,70,229,.35)}
+.phone-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;font-weight:800;margin:0 0 6px}
+
+/* ---------- mapping & footer ---------- */
+.mapping{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.map-item{display:flex;gap:9px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.map-item .fid{font-size:9px;font-weight:800;color:var(--primary);background:var(--primary-soft);border-radius:6px;padding:2px 6px;height:fit-content;white-space:nowrap}
+.map-item p{font-size:11.5px;color:#475569}
+.footer{margin-top:56px;border-top:1px solid var(--line);background:#fff;padding:26px 0 34px}
+.footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.footer p{font-size:11.5px;color:var(--muted)}
+.footer b{font-size:12.5px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .principle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .comp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cover-members{grid-template-columns:1fr}
+  .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phase-grid{grid-template-columns:1fr}
+  .note-grid{grid-template-columns:1fr}
+  .grid-2,.grid-2.even,.two-panel,.mobile-grid,.profile-layout{grid-template-columns:1fr}
+  .landing-hero{grid-template-columns:1fr}
+  .wf-side{width:150px}
+  .event-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mapping{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini-cols{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 15px}
+  .cover{padding:40px 0 30px}
+  .section{padding-top:42px}
+  .toc .wrap{padding-top:9px;padding-bottom:9px}
+  .wf-side{display:none}
+  .wf-body{padding:12px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3,.org-grid,.form-grid,.landing-cards,.sm-grid,.swatch-grid,.comp-grid{grid-template-columns:1fr}
+  .grid-2.even,.form-grid .span-2{grid-column:auto}
+  .form-grid{grid-template-columns:1fr}
+  .auth{grid-template-columns:1fr}
+  .auth-left{min-height:180px}
+  .fbranches{flex-direction:column;align-items:stretch}
+  .fbranches::before{display:none}
+  .fbranch{padding-top:8px}
+  .fbranch::before{display:none}
+  .fbranch .fnode{max-width:none}
+  .flow-card{padding:15px}
+  .detail-meta{grid-template-columns:1fr}
+  .note-grid{grid-template-columns:1fr}
+  .mapping{grid-template-columns:1fr}
+  .landing-hero{padding:20px 16px}
+  .landing-hero h3{font-size:20px}
+  .cover-members{grid-template-columns:1fr}
+  .doc-table{font-size:11.5px}
+}
+@media print{
+  body{background:#fff}
+  .toc{display:none}
+  .cover{padding:24px 0 18px}
+  .section{padding-top:28px}
+  .panel,.flow-card,.specimen,.wf-wrap,.note,.principle{box-shadow:none}
+  .wf-wrap,.flow-card,.note-grid{break-inside:avoid}
+  .cover-links{display:none}
+  a{color:inherit;text-decoration:none}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">Dokumen Desain · Kelompok 12 · Kelas D</div>
+    <h1>KampusKu<span class="dot">.</span></h1>
+    <p class="tagline">Sketsa desain dan alur untuk <strong>Dashboard Terpadu Jadwal Kuliah, Tugas, dan Agenda Organisasi Mahasiswa</strong>.</p>
+    <div class="meta">
+      <span class="chip"><b>Basis</b> Project Planning &amp; Repository</span>
+      <span class="chip"><b>Versi</b> 1.0 · Desember 2026</span>
+      <span class="chip"><b>Teknologi</b> Laravel · Blade · Tailwind</span>
+      <span class="chip"><b>Sifat</b> Low-fidelity wireframe</span>
+    </div>
+    <div class="cover-members">
+      <div><b>Galeh Akbar Amando</b><span>L200240267 · Autentikasi, Mata Kuliah, Jadwal Kuliah</span></div>
+      <div><b>Galih Widhianto Putra Arteleri</b><span>L200240280 · Tugas, Pengingat Deadline, QA</span></div>
+      <div><b>Yahya Hafid Aslam</b><span>L200240281 · Organisasi, Agenda, Dashboard, Bentrok</span></div>
+    </div>
+    <div class="cover-links">
+      <a href="#prinsip">Prinsip desain</a>
+      <a href="#sistem">Design system</a>
+      <a href="#peta">Peta halaman</a>
+      <a href="#alur">Alur pengguna</a>
+      <a href="#sketsa">Sketsa layar</a>
+      <a href="#keputusan">Keputusan desain</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Daftar isi">
+  <div class="wrap">
+    <span class="toc-brand">KampusKu · Desain</span>
+    <a href="#prinsip">01 Prinsip</a>
+    <a href="#sistem">02 Design system</a>
+    <a href="#peta">03 Peta halaman</a>
+    <a href="#alur">04 Alur</a>
+    <a href="#sketsa">05 Sketsa layar</a>
+    <a href="#keputusan">06 Keputusan</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= PRINSIP ================= -->
+<section id="prinsip" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">01</span>
+      <div>
+        <h2>Prinsip desain</h2>
+        <p class="lead">Enam prinsip ini menjadi acuan saat memilih susunan layar, komponen, dan perilaku. Semuanya diturunkan dari masalah pada dokumen perencanaan: informasi waktu yang terfragmentasi, deadline terlewat, dan jadwal bentrok.</p>
+      </div>
+    </div>
+    <div class="principle-grid">
+      <div class="principle">
+        <span class="pnum">01</span>
+        <h3>Dashboard sebagai pusat</h3>
+        <p>Tiga jenis informasi waktu bertemu di satu halaman. Halaman modul adalah tempat mengelola data, dashboard adalah tempat memutuskan apa yang dikerjakan hari ini.</p>
+        <span class="f">F-09 · F-05 · F-08</span>
+      </div>
+      <div class="principle">
+        <span class="pnum">02</span>
+        <h3>Tiga jenis, satu bahasa warna</h3>
+        <p>Kuliah = biru, Agenda = hijau, Tugas/blok pengerjaan = amber, bentrok dan terlambat = merah. Warna selalu disertai teks badge atau ikon agar tidak bergantung pada warna saja.</p>
+        <span class="f">F-08 · F-10</span>
+      </div>
+      <div class="principle">
+        <span class="pnum">03</span>
+        <h3>Peringatan tidak memblokir diam-diam</h3>
+        <p>Bentrok jadwal memunculkan peringatan yang jelas. Pengguna memilih <strong>memperbaiki waktu</strong> atau <strong>tetap menyimpan</strong> dengan sadar, dan kegiatan itu tetap ditandai di dashboard.</p>
+        <span class="f">F-08</span>
+      </div>
+      <div class="principle">
+        <span class="pnum">04</span>
+        <h3>Maksimal tiga klik ke fitur utama</h3>
+        <p>Semua modul dapat dijauh dari sidebar (desktop) atau bottom navigation + sheet “Lainnya” (ponsel). Aksi tambah selalu berada di header modul.</p>
+        <span class="f">Non-fungsional</span>
+      </div>
+      <div class="principle">
+        <span class="pnum">05</span>
+        <h3>Data milik sendiri</h3>
+        <p>Setiap data terikat <code>user_id</code> dan setiap aksi diotorisasi Policy. Permintaan ke data pengguna lain ditolak 403; tombol aksi tidak dirender untuk data yang bukan miliknya.</p>
+        <span class="f">F-01 · keamanan</span>
+      </div>
+      <div class="principle">
+        <span class="pnum">06</span>
+        <h3>Selalu ada langkah berikutnya</h3>
+        <p>Keadaan kosong, galat, dan peringatan selalu menyertakan aksi: tambah data, ubah waktu, reset filter, atau tandai pengingat sudah dibaca.</p>
+        <span class="f">Kegunaan</span>
+      </div>
+    </div>
+    <div class="doc-callout" style="margin-top:14px">
+      <strong>Contoh pemakaian prinsip 03:</strong> ketika pengguna menyimpan agenda yang bertabrakan dengan kuliah, sistem tidak langsung menolak. Agenda tersimpan, tetapi dashboard menampilkan banner “1 jadwal bentrok” dan blok kegiatan diberi outline merah sampai pengguna memperbaiki waktunya.
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESIGN SYSTEM ================= -->
+<section id="sistem" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">02</span>
+      <div>
+        <h2>Design system</h2>
+        <p class="lead">Palet warna, tipografi, komponen, dan aturan responsif yang dipakai di seluruh wireframe. Implementasi dapat memakai Tailwind CSS dengan token yang sama.</p>
+      </div>
+    </div>
+
+    <div class="two-panel">
+      <div class="panel">
+        <h3 class="panel-title">Palet inti</h3>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="box" style="background:#4f46e5"></div><div><b>Primary</b><code>#4F46E5</code></div></div>
+          <div class="swatch"><div class="box" style="background:#eef2ff"></div><div><b>Primary soft</b><code>#EEF2FF</code></div></div>
+          <div class="swatch"><div class="box" style="background:#f8fafc"></div><div><b>Latar halaman</b><code>#F8FAFC</code></div></div>
+          <div class="swatch"><div class="box" style="background:#ffffff"></div><div><b>Permukaan</b><code>#FFFFFF</code></div></div>
+          <div class="swatch"><div class="box" style="background:#0f172a"></div><div><b>Teks utama</b><code>#0F172A</code></div></div>
+          <div class="swatch"><div class="box" style="background:#64748b"></div><div><b>Teks sekunder</b><code>#64748B</code></div></div>
+        </div>
+        <p class="mini-note" style="font-size:11.5px;color:var(--muted);margin-top:12px">Primary dipakai untuk tombol utama, menu aktif, tautan, dan ring fokus. Latar halaman memakai abu kebiruan sangat muda agar kartu putih menonjol.</p>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">Jenis kegiatan, prioritas, dan status</h3>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="box" style="background:#2563eb"></div><div><b>Kuliah</b><code>#2563EB</code></div></div>
+          <div class="swatch"><div class="box" style="background:#059669"></div><div><b>Agenda</b><code>#059669</code></div></div>
+          <div class="swatch"><div class="box" style="background:#d97706"></div><div><b>Tugas / blok</b><code>#D97706</code></div></div>
+          <div class="swatch"><div class="box" style="background:#dc2626"></div><div><b>Bentrok / terlambat</b><code>#DC2626</code></div></div>
+          <div class="swatch"><div class="box" style="background:#b91c1c"></div><div><b>Prioritas tinggi</b><code>#B91C1C</code></div></div>
+          <div class="swatch"><div class="box" style="background:#475569"></div><div><b>Prioritas rendah</b><code>#475569</code></div></div>
+        </div>
+        <div class="label-dots">
+          <span>Warna label mata kuliah/organisasi:</span>
+          <span><i style="background:#2563eb"></i>Biru</span>
+          <span><i style="background:#059669"></i>Hijau</span>
+          <span><i style="background:#7c3aed"></i>Ungu</span>
+          <span><i style="background:#d97706"></i>Amber</span>
+          <span><i style="background:#db2777"></i>Pink</span>
+          <span><i style="background:#0d9488"></i>Toska</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 class="panel-title">Komponen dasar</h3>
+      <div class="comp-grid">
+        <div class="comp">
+          <div class="comp-label">Tombol</div>
+          <div class="row" style="flex-direction:column;align-items:flex-start">
+            <span class="btn p">+ Tambah Tugas</span>
+            <span class="btn o">Edit</span>
+            <span class="btn d">Hapus</span>
+            <span class="btn ghost">Reset filter</span>
+          </div>
+        </div>
+        <div class="comp">
+          <div class="comp-label">Badge</div>
+          <div class="row">
+            <span class="badge red">Tinggi</span>
+            <span class="badge amber">Sedang</span>
+            <span class="badge outline">Rendah</span>
+            <span class="badge outline">Belum</span>
+            <span class="badge blue">Dikerjakan</span>
+            <span class="badge green">Selesai</span>
+            <span class="badge red">Terlambat</span>
+            <span class="badge amber">H-3</span>
+          </div>
+        </div>
+        <div class="comp">
+          <div class="comp-label">Alert</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div class="alert"><span class="alert-ico">!</span><span><strong>1 jadwal bentrok.</strong> Praktikum Jaringan × Rapat Koordinasi.</span></div>
+            <div class="alert warn"><span class="alert-ico">!</span><span>Blok tugas ini bertabrakan dengan jadwal lain.</span></div>
+          </div>
+        </div>
+        <div class="comp">
+          <div class="comp-label">Field &amp; galat</div>
+          <div class="field">
+            <label>Judul <span class="req">*</span></label>
+            <div class="input error">Laporan Praktikum</div>
+            <div class="err">Judul wajib diisi.</div>
+          </div>
+          <div class="field" style="margin-top:7px">
+            <label>Mata kuliah</label>
+            <div class="input"><span>Basis Data</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="two-panel" style="margin-top:14px">
+        <div class="comp">
+          <div class="comp-label">Timeline agenda hari ini</div>
+          <div class="timeline">
+            <div class="tl"><span class="time">08.00–10.00</span><span class="bar"></span><div class="tbody"><strong>Basis Data</strong><div class="meta">Kuliah · R. 203</div></div><span class="badge blue">Kuliah</span></div>
+            <div class="tl conflict"><span class="time">16.00–18.00</span><span class="bar green"></span><div class="tbody"><strong>Rapat Koordinasi</strong><div class="meta">Bentrok dengan Praktikum Jaringan</div></div><span class="badge red">Bentrok</span></div>
+          </div>
+        </div>
+        <div class="comp">
+          <div class="comp-label">Empty state</div>
+          <div class="empty">
+            <div class="empty-ico">+</div>
+            Belum ada tugas. Catat tugas pertamamu agar tidak ada yang terlewat.
+            <div style="margin-top:8px"><span class="btn p">+ Tambah Tugas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3 class="panel-title">Layout, responsif, dan aksesibilitas</h3>
+      <div class="mini-cols">
+        <div>
+          <h4>Desktop ≥ 1024 px</h4>
+          <p>Sidebar tetap 240 px, konten dua kolom, tabel penuh. Menu aktif ditandai latar primary soft.</p>
+        </div>
+        <div>
+          <h4>Tablet 768–1023 px</h4>
+          <p>Sidebar menjadi drawer, kartu menumpuk dua kolom, filter dapat dibungkus ke baris berikutnya.</p>
+        </div>
+        <div>
+          <h4>Ponsel &lt; 768 px</h4>
+          <p>Topbar + bottom navigation lima item, tombol tambah cepat, tabel menjadi kartu, form satu kolom, target sentuh 44 px.</p>
+        </div>
+      </div>
+      <div class="row" style="gap:8px">
+        <span class="badge indigo">Kontras WCAG AA</span>
+        <span class="badge indigo">Label + aria-invalid</span>
+        <span class="badge indigo">Fokus keyboard terlihat</span>
+        <span class="badge indigo">Warna + teks/ikon</span>
+        <span class="badge indigo">prefers-reduced-motion</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PETA HALAMAN ================= -->
+<section id="peta" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">03</span>
+      <div>
+        <h2>Peta halaman</h2>
+        <p class="lead">Struktur navigasi KampusKu. Tamu hanya dapat mengakses beranda, registrasi, login, dan lupa sandi. Semua modul utama berada di balik middleware autentikasi.</p>
+      </div>
+    </div>
+    <div class="sm-grid">
+      <div class="sm-group">
+        <h4>Tamu</h4>
+        <div class="sm-link">Beranda <span>/</span></div>
+        <div class="sm-link">Masuk <span>/login</span></div>
+        <div class="sm-link">Daftar <span>/register</span></div>
+        <div class="sm-link">Lupa sandi <span>/forgot-password</span></div>
+        <div class="sm-link">Reset sandi <span>/reset-password</span></div>
+      </div>
+      <div class="sm-group">
+        <h4>Ringkasan</h4>
+        <div class="sm-link">Dashboard <span>/dashboard</span></div>
+        <div class="sm-link">Kalender mingguan <span>/calendar</span></div>
+        <div class="sm-link">Pengingat <span>panel lonceng</span></div>
+        <div class="sm-link">Profil <span>/profile</span></div>
+      </div>
+      <div class="sm-group">
+        <h4>Akademik</h4>
+        <div class="sm-link">Tugas <span>/tasks</span></div>
+        <div class="sm-link">Detail tugas <span>/tasks/{id}</span></div>
+        <div class="sm-link">Jadwal kuliah <span>/schedules</span></div>
+        <div class="sm-link">Mata kuliah <span>/courses</span></div>
+      </div>
+      <div class="sm-group">
+        <h4>Kegiatan</h4>
+        <div class="sm-link">Agenda <span>/events</span></div>
+        <div class="sm-link">Organisasi <span>/organizations</span></div>
+        <div class="sm-link">Form CRUD <span>/create · /{id}/edit</span></div>
+        <div class="sm-link">Navigasi ponsel <span>bottom nav</span></div>
+      </div>
+    </div>
+    <div class="two-panel" style="margin-top:16px">
+      <div class="doc-callout"><strong>Aturan navigasi:</strong> semua modul dijangkau dalam 1 klik dari sidebar; aksi “Tambah” ada di header modul (klik ke-2); setelah simpan pengguna kembali ke daftar dengan toast (klik berikutnya untuk lanjut bekerja).</div>
+      <div class="doc-callout warn"><strong>Di luar cakupan:</strong> notifikasi push ke ponsel, sinkronisasi dua arah Google Calendar, integrasi sistem akademik, dan berbagi agenda antar pengguna. Semua itu tidak dibuatkan layar khusus.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALUR ================= -->
+<section id="alur" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">04</span>
+      <div>
+        <h2>Alur pengguna dan alur logika</h2>
+        <p class="lead">Diagram di bawah menjelaskan perjalanan penggunaan dan logika inti yang menghubungkan modul: validasi, deteksi bentrok, pengingat deadline, dan penentuan prioritas.</p>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <h3>1 · Perjalanan pengguna: dari tamu hingga memantau dashboard</h3>
+      <p class="flow-desc">Alur utama yang diharapkan terjadi setiap minggu. Data mata kuliah menjadi acuan jadwal, sedangkan tugas boleh dicatat tanpa mata kuliah.</p>
+      <div class="phase-grid">
+        <div class="phase">
+          <h4><span class="num">1</span>Masuk</h4>
+          <div class="flow">
+            <div class="fnode start">Tamu membuka KampusKu</div>
+            <div class="farrow"></div>
+            <div class="fnode">Beranda → pilih <b>Daftar</b> atau <b>Masuk</b></div>
+            <div class="farrow"></div>
+            <div class="fnode">Form registrasi / login</div>
+            <div class="farrow"></div>
+            <div class="fnode ok">Dashboard</div>
+          </div>
+        </div>
+        <div class="phase">
+          <h4><span class="num">2</span>Lengkapi data</h4>
+          <div class="flow">
+            <div class="fnode">Mata Kuliah <small>kode, nama, SKS, dosen, warna</small></div>
+            <div class="farrow"></div>
+            <div class="fnode">Jadwal Kuliah <small>membutuhkan mata kuliah</small></div>
+            <div class="farrow"></div>
+            <div class="fnode">Tugas <small>mata kuliah opsional</small></div>
+            <div class="farrow"></div>
+            <div class="fnode">Organisasi</div>
+            <div class="farrow"></div>
+            <div class="fnode">Agenda Organisasi <small>membutuhkan organisasi</small></div>
+          </div>
+        </div>
+        <div class="phase">
+          <h4><span class="num">3</span>Pantau &amp; tindak lanjuti</h4>
+          <div class="flow">
+            <div class="fnode start">Dashboard</div>
+            <div class="farrow"></div>
+            <div class="fnode">Lihat agenda hari ini, deadline, pengingat, bentrok</div>
+            <div class="farrow"></div>
+            <div class="fnode">Buka tugas / agenda / pengingat</div>
+            <div class="farrow"></div>
+            <div class="fnode">Ubah waktu, tandai selesai, atau tandai pengingat dibaca</div>
+            <div class="farrow"></div>
+            <div class="fnode ok">Dashboard diperbarui</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <h3>2 · Autentikasi dan sesi</h3>
+      <p class="flow-desc">Mengikuti alur Laravel Breeze: registrasi, login, lupa sandi, reset sandi, dan logout. Semua form dilindungi CSRF; sandi di-hash.</p>
+      <div class="flow">
+        <div class="fnode start">Tamu membuka <code>/login</code> atau <code>/register</code></div>
+        <div class="farrow"></div>
+        <div class="fnode">Isi form <small>nama · email · sandi · konfirmasi sandi (saat registrasi)</small></div>
+        <div class="farrow"></div>
+        <div class="fnode decision">Validasi server</div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="flabel bad">Gagal</div>
+            <div class="fnode danger">Galat per field + isi lama dipertahankan</div>
+          </div>
+          <div class="fbranch">
+            <div class="flabel good">Berhasil</div>
+            <div class="fnode ok">Sesi dibuat / diregenerasi</div>
+            <div class="farrow"></div>
+            <div class="fnode">Dashboard</div>
+          </div>
+        </div>
+      </div>
+      <div class="two-panel" style="margin-top:14px">
+        <div class="doc-callout"><strong>Lupa sandi:</strong> minta tautan reset → email berbatas waktu → form sandi baru → login ulang. Pesan tetap netral bila email tidak terdaftar.</div>
+        <div class="doc-callout warn"><strong>Logout:</strong> menu Keluar di sidebar/bottom sheet → sesi diinvalidasi → kembali ke beranda. Profil mengubah nama, email, dan sandi.</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <h3>3 · Alur CRUD dan validasi</h3>
+      <p class="flow-desc">Berlaku untuk mata kuliah, jadwal, tugas, organisasi, dan agenda. Perbedaan tiap modul ada di field dan pemeriksaan bentroknya.</p>
+      <div class="flow">
+        <div class="fnode start">Menu modul → daftar data + filter</div>
+        <div class="farrow"></div>
+        <div class="fnode">Tambah / Edit → form terisi <code>old()</code> atau data lama</div>
+        <div class="farrow"></div>
+        <div class="fnode">Submit</div>
+        <div class="farrow"></div>
+        <div class="fnode decision">Validasi Form Request</div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="flabel bad">Gagal</div>
+            <div class="fnode danger">Pesan galat per field</div>
+            <div class="farrow"></div>
+            <div class="fnode">Kembali ke form, fokus ke field pertama yang galat</div>
+          </div>
+          <div class="fbranch">
+            <div class="flabel good">Lolos</div>
+            <div class="fnode">ConflictDetector untuk jadwal, agenda, dan tugas</div>
+            <div class="farrow"></div>
+            <div class="fnode ok">Simpan / update</div>
+            <div class="farrow"></div>
+            <div class="fnode">Redirect ke daftar + toast “Berhasil disimpan.”</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-callout" style="margin-top:14px"><strong>Jalur hapus:</strong> daftar → tombol Hapus → modal konfirmasi yang menyebut dampak pada data terkait → <code>destroy</code> (Policy) → toast. Tombol Hapus tidak dirender untuk data milik pengguna lain.</div>
+    </div>
+
+    <div class="flow-card">
+      <h3>4 · Deteksi bentrok</h3>
+      <p class="flow-desc">Semua kegiatan dinormalisasi menjadi interval tanggal + jam, lalu dibandingkan berpasangan. Jadwal kuliah yang berulang mingguan diperluas ke tanggal konkret pada rentang yang ditampilkan.</p>
+      <div class="flow">
+        <div class="fnode start">Kegiatan dari tiga modul</div>
+        <div class="farrow"></div>
+        <div class="fnode">Normalisasi menjadi interval <b>tanggal + mulai + selesai</b></div>
+        <div class="farrow"></div>
+        <div class="fnode decision"><code>A.mulai &lt; B.selesai</code> DAN <code>B.mulai &lt; A.selesai</code>?</div>
+        <div class="fbranches">
+          <div class="fbranch">
+            <div class="flabel bad">Ya</div>
+            <div class="fnode danger">Bentrok: tandai di dashboard, kalender, dan form</div>
+          </div>
+          <div class="fbranch">
+            <div class="flabel good">Tidak</div>
+            <div class="fnode ok">Tidak bentrok</div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-table table-scroll" style="margin-top:14px;border:1px solid var(--line);border-radius:12px">
+        <table class="doc-table" style="border:0">
+          <thead><tr><th>Sumber</th><th>Representasi interval</th><th>Sudut pandang formulir</th></tr></thead>
+          <tbody>
+            <tr><td>Jadwal kuliah</td><td><code>day_of_week</code> + jam, diperluas ke tanggal dalam rentang tampilan</td><td>Dibandingkan pada hari yang sama</td></tr>
+            <tr><td>Agenda organisasi</td><td><code>event_date</code> + <code>start_time</code>–<code>end_time</code></td><td>Tanggal konkret</td></tr>
+            <tr><td>Tugas</td><td><code>[deadline_at − est_minutes, deadline_at]</code></td><td>Blok pengerjaan pada tanggal deadline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="doc-callout warn" style="margin-top:12px">Kegiatan yang hanya bersambung <strong>bukan bentrok</strong>: bila A selesai tepat saat B mulai, keduanya boleh berurutan. Pengguna tetap dapat menyimpan kegiatan yang bentrok setelah mengonfirmasi peringatan.</div>
+    </div>
+
+    <div class="flow-card">
+      <h3>5 · Pengingat deadline</h3>
+      <p class="flow-desc">Pengingat dibuat oleh command terjadwal, bukan oleh pengguna. Notifikasi hanya tampil di dalam aplikasi (sesuai ruang lingkup).</p>
+      <div class="flow">
+        <div class="fnode start">Scheduler Laravel berjalan harian</div>
+        <div class="farrow"></div>
+        <div class="fnode"><code>php artisan reminders:send</code></div>
+        <div class="farrow"></div>
+        <div class="fnode">Ambil tugas milik pengguna yang statusnya <strong>bukan selesai</strong></div>
+        <div class="farrow"></div>
+        <div class="fnode">Tentukan level menurut selisih tanggal: <span class="badge amber">H-3</span> <span class="badge amber">H-1</span> <span class="badge red">H0</span></div>
+        <div class="farrow"></div>
+        <div class="fnode">Simpan reminder bila pasangan <code>(task_id, level)</code> belum ada</div>
+        <div class="farrow"></div>
+        <div class="fnode ok">Tampil di kartu Pengingat dan lonceng sebagai belum dibaca</div>
+        <div class="farrow"></div>
+        <div class="fnode">Pengguna membuka pengingat → tandai dibaca</div>
+      </div>
+      <div class="two-panel" style="margin-top:14px">
+        <div class="doc-callout"><strong>Terlambat:</strong> tugas yang belum selesai setelah melewati <code>deadline_at</code> diberi label “Terlambat N hari” pada daftar, dashboard, dan detail tugas.</div>
+        <div class="doc-callout ok"><strong>Idempoten:</strong> kombinasi unik tugas + level mencegah notifikasi ganda walaupun command berjalan berulang kali.</div>
+      </div>
+    </div>
+
+    <div class="flow-card">
+      <h3>6 · Skor prioritas “kerjakan dahulu” (F-12, opsional)</h3>
+      <p class="flow-desc">Urutan tugas menggabungkan bobot prioritas dan sisa waktu. Rumus ini usulan yang mudah diubah di service; tugas wajib tidak bergantung padanya.</p>
+      <div class="flow">
+        <div class="fnode start">Ambil tugas aktif milik pengguna</div>
+        <div class="farrow"></div>
+        <div class="fnode">Hitung <code>bobot × urgensi</code></div>
+        <div class="farrow"></div>
+        <div class="fnode">Urutkan menurun; bila skor sama, deadline lebih dekat didahulukan</div>
+        <div class="farrow"></div>
+        <div class="fnode ok">Tampilkan urutan “Kerjakan dahulu”</div>
+      </div>
+      <div class="formula">
+        <code>bobot: tinggi=3 · sedang=2 · rendah=1</code>
+        <code>urgensi = 1 + max(0, 7 − sisa_hari)</code>
+        <code>skor = bobot × urgensi</code>
+      </div>
+      <div class="doc-callout" style="margin-top:10px">Tugas terlambat memakai urgensi maksimal (8). Contoh data dashboard: Laporan Statistika (tinggi, terlambat) = 24; Review Pull Request #12 (tinggi, hari ini) = 24; Membuat ERD (tinggi, 2 hari) = 18; Laporan Praktikum Basis Data (sedang, 1 hari) = 14.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKETSA LAYAR ================= -->
+<section id="sketsa" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">05</span>
+      <div>
+        <h2>Sketsa layar</h2>
+        <p class="lead">Wireframe low-fidelity untuk layar utama. Setiap layar disertai catatan tujuan, komponen, dan interaksi. Data pada contoh bersifat ilustratif (pekan 14–20 Desember 2026).</p>
+      </div>
+    </div>
+
+    <!-- Beranda -->
+    <div class="specimen">
+      <div class="screen-head">
+        <div class="feature-tags"><span class="tag">TAMU</span><span class="tag">BERANDA</span></div>
+        <h3>Beranda (tamu)</h3>
+        <p>Halaman publik yang menjelaskan nilai KampusKu dan mengarahkan pengunjung ke registrasi atau login.</p>
+      </div>
+      <div class="wf-wrap">
+        <div class="chrome">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">kampusku.test/</span>
+          <span class="chrome-label">Wireframe</span>
+        </div>
+        <div class="landing">
+          <div class="landing-nav">
+            <div class="wf-brand"><span class="logo">K</span>KampusKu</div>
+            <div class="landing-links">
+              <span>Fitur</span>
+              <span>Cara kerja</span>
+              <span class="btn ghost">Masuk</span>
+              <span class="btn p">Daftar</span>
+            </div>
+          </div>
+          <div class="landing-hero">
+            <div>
+              <span class="badge indigo">Untuk mahasiswa</span>
+              <h3>Jadwal kuliah, tugas, dan agenda organisasi dalam satu dashboard.</h3>
+              <p>Catat sekali, pantau semuanya. KampusKu mengingatkan deadline dan menandai jadwal bentrok sebelum terlambat.</p>
+              <div class="landing-cta">
+                <span class="btn p">Daftar gratis</span>
+                <span class="btn">Masuk</span>
+              </div>
+              <div class="landing-points">
+                <span>Pengingat H-3, H-1, dan hari H</span>
+                <span>Deteksi jadwal bentrok</span>
+                <span>Kalender mingguan</span>
+              </div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-top"><span>Hari ini · Selasa</span><span class="badge red">1 bentrok</span></div>
+              <div class="mock-row"><span class="bar"></span><div><strong>Basis Data</strong><br><span class="muted">08.00–10.00 · R. 203</span></div></div>
+              <div class="mock-row"><span class="bar green"></span><div><strong>Rapat Koordinasi Himpunan</strong><br><span class="muted">16.00–18.00 · Ruang Diskusi 2</span></div></div>
+              <div class="mock-row"><span class="bar amber"></span><div><strong>Review Pull Request #12</strong><br><span class="muted">Deadline hari ini · 20.00</span></div></div>
+            </div>
+          </div>
+          <div class="landing-cards">
+            <div class="landing-card">
+              <div class="ico">▦</div>
+              <h4>Jadwal Kuliah</h4>
+              <p>Susun jadwal mingguan beserta mata kuliah, jam, ruang, dan semester aktif.</p>
+            </div>
+            <div class="landing-card">
+              <div class="ico" style="background:var(--amber-soft)">✓</div>
+              <h4>Tugas &amp; Deadline</h4>
+              <p>Catat deadline, prioritas, dan estimasi pengerjaan. Tugas terlambat ditandai otomatis.</p>
+            </div>
+            <div class="landing-card">
+              <div class="ico" style="background:var(--green-soft)">◷</div>
+              <h4>Agenda Organisasi</h4>
+              <p>Satukan rapat dan kegiatan organisasi agar tidak menabrak jadwal kuliah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note-grid">
+        <div class="note"><h5>Tujuan</h5><p>Menjelaskan tiga masalah utama (informasi terfragmentasi, deadline terlewat, jadwal bentrok) dan menawarkan satu solusi.</p></div>
+        <div class="note"><h5>Elemen</h5><p>Hero dengan CTA, pratinjau dashboard mini, tiga kartu fitur sesuai modul inti, tautan masuk/daftar di navbar.</p></div>
+        <div class="note"><h5>Interaksi</h5><p>“Daftar gratis” menuju registrasi; “Masuk” ke login. Pengguna yang sudah login melihat tombol menuju Dashboard.</p></div>
+      </div>
+    </div>
+
+    <!-- Login / Register -->
+    <div class="specimen">
+      <div class="screen-head">
+        <div class="feature-tags"><span class="tag">F-01</span><span class="tag">AUTH</span></div>
+        <h3>Login / Registrasi</h3>
+        <p>Dua layar memakai pola yang sama: panel merek di kiri dan form di kanan. Layar registrasi mengganti judul menjadi “Buat akun baru” dan menambahkan field Nama serta Konfirmasi sandi.</p>
+      </div>
+      <div class="wf-wrap">
+        <div class="chrome">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">kampusku.test/login</span>
+          <span class="chrome-label">Wireframe</span>
+        </div>
+        <div class="auth">
+          <div class="auth-left">
+            <div class="brand"><span class="logo">K</span>KampusKu</div>
+            <div>
+              <h3>Satu dashboard untuk kuliah, tugas, dan organisasi.</h3>
+              <p>Masuk untuk melihat agenda hari ini, deadline terdekat, dan peringatan jadwal bentrok.</p>
+            </div>
+            <div class="quote">“Apa yang harus dikerjakan hari ini?” — terjawab dalam satu halaman.</div>
+          </div>
+          <div class="auth-right">
+            <h3>Masuk ke akunmu</h3>
+            <div class="sub">Gunakan email dan sandi yang didaftarkan.</div>
+            <div class="field" style="margin-bottom:9px">
+              <label>Email</label>
+              <div class="input">nama@kampus.ac.id</div>
+            </div>
+            <div class="field">
+              <label>Sandi</label>
+              <div class="input focus">••••••••</div>
+            </div>
+            <div class="auth-row">
+              <label style="display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:11px;height:11px;border:1px solid var(--line2);border-radius:3px"></span>Ingat saya</label>
+              <span class="link">Lupa sandi?</span>
+            </div>
+            <span class="btn p">Masuk</span>
+            <div class="auth-alt">Belum punya akun? <span class="link">Daftar sekarang</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note-grid">
+        <div class="note"><h5>Validasi</h5><p>Email valid dan terdaftar, sandi benar. Saat registrasi: nama wajib, email unik, sandi minimal 8 karakter dan dikonfirmasi.</p></div>
+        <div class="note"><h5>Galat</h5><p>Pesan tampil di bawah field yang bersangkutan; field bermasalah bergaris merah. Nilai email dipertahankan agar pengguna tidak mengetik ulang.</p></div>
+        <div class="note"><h5>Alur</h5><p>Registrasi berhasil langsung diarahkan ke Dashboard dengan panduan tiga langkah. Lupa sandi memakai tautan reset berbatas waktu.</p></div>
+      </div>
+    </div>
+
+    <!-- CHUNK3 -->
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <b>KampusKu — Sketsa Desain &amp; Alur</b>
+      <p>Kelompok 12 · Kelas D · Desember 2026</p>
+    </div>
+    <p>Dibuat berdasarkan Kelompok 12_Project Planning &amp; Repository.md · Versi desain 1.0</p>
+  </div>
+</footer>
+
+</body>
+</html>
