@@ -887,10 +887,10 @@ footer {
 </nav>
 
 <div class="pin"><header class="hero" id="atas">
-  <div class="fl" data-d="0.5" data-r="-6" style="left:5%;top:20%"><div class="c" style="--k:var(--blue)"><span class="bar"></span><b>Basis Data</b><small>08.00 sampai 09.40, R. 3.2</small></div></div>
+  <div class="fl" data-d="0.5" data-r="-6" style="left:5%;top:20%"><div class="c" style="--k:var(--blue)"><span class="bar"></span><b>Metode Penelitian</b><small>12.00 sampai 15.00, R.G0301</small></div></div>
   <div class="fl" data-d="1.1" data-r="5" style="left:18%;top:62%"><div class="c solid" style="--k:var(--amber);--dl:-2s"><b>Laporan Final PWBF</b><small>Deadline besok, 23.59</small><span class="chip" style="background:#0f1319">H-1</span></div></div>
-  <div class="fl hm" data-d="0.8" data-r="-3" style="left:3%;top:48%"><div class="c" style="--dl:-4s"><span class="bar" style="--k:var(--green)"></span><b>Pemrograman Web</b><small>10.00 sampai 11.40, Lab 1</small></div></div>
-  <div class="fl" data-d="0.6" data-r="7" style="right:6%;top:18%"><div class="c" style="--dl:-1s"><span class="bar" style="--k:var(--violet)"></span><b>Rapat BEM</b><small>09.00 sampai 11.00, Aula</small></div></div>
+  <div class="fl hm" data-d="0.8" data-r="-3" style="left:3%;top:48%"><div class="c" style="--dl:-4s"><span class="bar" style="--k:var(--green)"></span><b>Animasi Komputer</b><small>10.00 sampai 11.40, Lab 1</small></div></div>
+  <div class="fl" data-d="0.6" data-r="7" style="right:6%;top:18%"><div class="c" style="--dl:-1s"><span class="bar" style="--k:var(--violet)"></span><b>Rapat Musker</b><small>09.00 sampai 22.00, Jsem1</small></div></div>
   <div class="fl" data-d="1.3" data-r="-5" style="right:16%;top:64%"><div class="c" style="--dl:-3s"><b style="color:var(--red)">Bentrok</b><small>Basis Data bertabrakan dengan Rapat BEM</small></div></div>
   <div class="fl hm" data-d="0.9" data-r="4" style="right:2%;top:46%"><div class="c solid" style="--k:var(--ink);--dl:-5s"><b style="color:var(--onink)">Pengingat H-3</b><small style="color:color-mix(in srgb,var(--onink) 70%,transparent)">Kuis Statistika hari Kamis</small></div></div>
   <div class="txt">
