@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Task;
+use App\Services\ConflictDetector;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -30,9 +31,17 @@ class TaskController extends Controller
         return view('tasks.create', compact('courses'));
     }
 
-    public function store(StoreTaskRequest $request)
+    public function store(StoreTaskRequest $request, ConflictDetector $detector)
     {
         $data = $request->validated();
+
+        if (! $request->boolean('confirm_conflict')) {
+            $conflicts = $detector->conflictsForTask($request->user(), $data['deadline_at'], $data['est_minutes'] ?? null, $data['status']);
+            if ($conflicts) {
+                return back()->withInput()->with('conflicts', $conflicts);
+            }
+        }
+
         $data['user_id'] = Auth::id();
         $data['completed_at'] = $data['status'] === 'selesai' ? now() : null;
 
@@ -57,11 +66,19 @@ class TaskController extends Controller
         return view('tasks.edit', compact('task', 'courses'));
     }
 
-    public function update(UpdateTaskRequest $request, Task $task)
+    public function update(UpdateTaskRequest $request, Task $task, ConflictDetector $detector)
     {
         Gate::authorize('update', $task);
 
         $data = $request->validated();
+
+        if (! $request->boolean('confirm_conflict')) {
+            $conflicts = $detector->conflictsForTask($request->user(), $data['deadline_at'], $data['est_minutes'] ?? null, $data['status'], $task->id);
+            if ($conflicts) {
+                return back()->withInput()->with('conflicts', $conflicts);
+            }
+        }
+
         $data['completed_at'] = $data['status'] === 'selesai' ? ($task->completed_at ?? now()) : null;
 
         $task->update($data);

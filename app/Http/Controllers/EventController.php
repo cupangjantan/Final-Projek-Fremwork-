@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EventRequest;
 use App\Models\Event;
+use App\Services\ConflictDetector;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
@@ -43,9 +44,18 @@ class EventController extends Controller
         return view('events.create', compact('organizations'));
     }
 
-    public function store(EventRequest $request)
+    public function store(EventRequest $request, ConflictDetector $detector)
     {
-        $request->user()->events()->create($request->validated());
+        $data = $request->validated();
+
+        if (! $request->boolean('confirm_conflict')) {
+            $conflicts = $detector->conflictsForEvent($request->user(), $data['event_date'], $data['start_time'], $data['end_time']);
+            if ($conflicts) {
+                return back()->withInput()->with('conflicts', $conflicts);
+            }
+        }
+
+        $request->user()->events()->create($data);
 
         return redirect()->route('events.index')
             ->with('success', 'Agenda berhasil ditambahkan.');
@@ -60,11 +70,20 @@ class EventController extends Controller
         return view('events.edit', compact('event', 'organizations'));
     }
 
-    public function update(EventRequest $request, Event $event)
+    public function update(EventRequest $request, Event $event, ConflictDetector $detector)
     {
         $this->authorize('update', $event);
 
-        $event->update($request->validated());
+        $data = $request->validated();
+
+        if (! $request->boolean('confirm_conflict')) {
+            $conflicts = $detector->conflictsForEvent($request->user(), $data['event_date'], $data['start_time'], $data['end_time'], $event->id);
+            if ($conflicts) {
+                return back()->withInput()->with('conflicts', $conflicts);
+            }
+        }
+
+        $event->update($data);
 
         return redirect()->route('events.index')
             ->with('success', 'Agenda berhasil diperbarui.');

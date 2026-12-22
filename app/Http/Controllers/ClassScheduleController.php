@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreClassScheduleRequest;
 use App\Http\Requests\UpdateClassScheduleRequest;
 use App\Models\ClassSchedule;
+use App\Services\ConflictDetector;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -32,9 +33,18 @@ class ClassScheduleController extends Controller
         return view('schedules.create', compact('courses', 'days'));
     }
 
-    public function store(StoreClassScheduleRequest $request): RedirectResponse
+    public function store(StoreClassScheduleRequest $request, ConflictDetector $detector): RedirectResponse
     {
-        $request->user()->classSchedules()->create($request->validated());
+        $data = $request->validated();
+
+        if (! $request->boolean('confirm_conflict')) {
+            $conflicts = $detector->conflictsForSchedule($request->user(), (int) $data['day_of_week'], $data['start_time'], $data['end_time']);
+            if ($conflicts) {
+                return back()->withInput()->with('conflicts', $conflicts);
+            }
+        }
+
+        $request->user()->classSchedules()->create($data);
 
         return redirect()
             ->route('schedules.index')
@@ -51,11 +61,20 @@ class ClassScheduleController extends Controller
         return view('schedules.edit', compact('schedule', 'courses', 'days'));
     }
 
-    public function update(UpdateClassScheduleRequest $request, ClassSchedule $schedule): RedirectResponse
+    public function update(UpdateClassScheduleRequest $request, ClassSchedule $schedule, ConflictDetector $detector): RedirectResponse
     {
         Gate::authorize('update', $schedule);
 
-        $schedule->update($request->validated());
+        $data = $request->validated();
+
+        if (! $request->boolean('confirm_conflict')) {
+            $conflicts = $detector->conflictsForSchedule($request->user(), (int) $data['day_of_week'], $data['start_time'], $data['end_time'], $schedule->id);
+            if ($conflicts) {
+                return back()->withInput()->with('conflicts', $conflicts);
+            }
+        }
+
+        $schedule->update($data);
 
         return redirect()
             ->route('schedules.index')

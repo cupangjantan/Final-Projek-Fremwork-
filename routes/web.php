@@ -29,4 +29,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('events', EventController::class)->except('show');
 });
 
+Route::get('/fitur/{slug}', [\App\Http\Controllers\FiturController::class, 'show']);
+
 require __DIR__.'/auth.php';
