@@ -1,4 +1,5 @@
 @csrf
+<x-conflict-warning />
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <!-- Pilih Mata Kuliah -->
@@ -78,4 +79,10 @@
     <x-primary-button>
         {{ $submitLabel ?? 'Simpan' }}
     </x-primary-button>
+    @if (session('conflicts'))
+        <button type="submit" name="confirm_conflict" value="1"
+            class="rounded-md bg-amber-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:bg-amber-700">
+            Simpan tetap
+        </button>
+    @endif
 </div>

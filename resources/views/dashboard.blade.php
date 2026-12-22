@@ -35,7 +35,7 @@
                             <div class="mt-2 flex items-center gap-3 flex-wrap rounded-2xl px-4 py-3 text-sm
                                 {{ $item['conflicts_with'] ? 'bg-red-50 border border-red-300' : 'bg-[#f5f5f7]' }}">
                                 <span class="font-mono text-gray-600">{{ $item['start'] }}–{{ $item['end'] }}</span>
-                                <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $item['type'] === 'kuliah' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800' }}">
+                                <span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ match ($item['type']) { 'kuliah' => 'bg-blue-100 text-blue-800', 'tugas' => 'bg-amber-100 text-amber-800', default => 'bg-emerald-100 text-emerald-800' } }}">
                                     {{ ucfirst($item['type']) }}
                                 </span>
                                 <span class="font-semibold">{{ $item['title'] }}</span>

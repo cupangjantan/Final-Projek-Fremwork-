@@ -1,4 +1,5 @@
 @csrf
+<x-conflict-warning />
 <div class="space-y-5">
     <div>
         <x-input-label for="title" value="Nama Kegiatan" />
@@ -60,6 +61,12 @@
 
     <div class="flex items-center gap-3">
         <x-primary-button>Simpan</x-primary-button>
+        @if (session('conflicts'))
+            <button type="submit" name="confirm_conflict" value="1"
+                class="rounded-md bg-amber-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:bg-amber-700">
+                Simpan tetap
+            </button>
+        @endif
         <a href="{{ route('events.index') }}" class="text-sm text-gray-600 hover:underline">Batal</a>
     </div>
 </div>

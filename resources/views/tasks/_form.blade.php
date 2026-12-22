@@ -3,6 +3,7 @@
     $input = 'w-full rounded border border-gray-300 px-3 py-2';
 @endphp
 
+<x-conflict-warning />
 <div class="space-y-4">
     <div>
         <label class="block font-medium mb-1">Judul</label>

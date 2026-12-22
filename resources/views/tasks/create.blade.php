@@ -11,6 +11,9 @@
 
     <div class="mt-6 flex gap-2">
         <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Simpan</button>
+        @if (session('conflicts'))
+            <button type="submit" name="confirm_conflict" value="1" class="bg-amber-600 text-white px-4 py-2 rounded hover:bg-amber-700">Simpan tetap</button>
+        @endif
         <a href="{{ route('tasks.index') }}" class="px-4 py-2 rounded border">Batal</a>
     </div>
 </form>
