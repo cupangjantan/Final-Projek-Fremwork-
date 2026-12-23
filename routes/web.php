@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ClassScheduleController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EventController;
@@ -22,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    Route::get('/calendar', CalendarController::class)->name('calendar.index');
     Route::resource('courses', CourseController::class)->except(['show']);
     Route::resource('schedules', ClassScheduleController::class)->except(['show']);
     Route::resource('tasks', TaskController::class);
