@@ -1,6 +1,7 @@
 @php
     $menu = [
         ['dashboard', 'dashboard', 'Dashboard'],
+        ['calendar.index', 'calendar.*', 'Kalender'],
         ['courses.index', 'courses.*', 'Mata Kuliah'],
         ['schedules.index', 'schedules.*', 'Jadwal Kuliah'],
         ['tasks.index', 'tasks.*', 'Tugas'],
