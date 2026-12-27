@@ -5,6 +5,7 @@ use App\Http\Controllers\ClassScheduleController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\PerkuliahanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/calendar', CalendarController::class)->name('calendar.index');
+    Route::get('/perkuliahan', PerkuliahanController::class)->name('perkuliahan.index');
+    Route::patch('/tasks/{task}/toggle', [PerkuliahanController::class, 'toggleTask'])->name('tasks.toggle');
+    Route::patch('/reminders/{reminder}/read', [DashboardController::class, 'markReminderRead'])->name('reminders.read');
     Route::resource('courses', CourseController::class)->except(['show']);
     Route::resource('schedules', ClassScheduleController::class)->except(['show']);
     Route::resource('tasks', TaskController::class);

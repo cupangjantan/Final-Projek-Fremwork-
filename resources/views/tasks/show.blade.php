@@ -3,6 +3,7 @@
 @section('title', $task->title)
 
 @section('content')
+<a href="{{ route('perkuliahan.index') }}" class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 mb-3">&larr; Kembali ke Perkuliahan</a>
 <div class="bg-white rounded shadow p-6">
     <div class="flex items-start justify-between">
         <h1 class="text-2xl font-bold">{{ $task->title }}</h1>

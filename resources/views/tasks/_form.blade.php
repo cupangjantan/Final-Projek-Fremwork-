@@ -52,5 +52,16 @@
         </div>
     </div>
 
-    {{-- Dropdown Mata Kuliah (course_id) ditambahkan setelah modul Galeh di-merge --}}
+    <div>
+        <label class="block font-medium mb-1">Mata Kuliah (opsional)</label>
+        <select name="course_id" class="{{ $input }}">
+            <option value="">-- Tidak terkait mata kuliah --</option>
+            @foreach ($courses ?? [] as $course)
+                <option value="{{ $course->id }}" @selected((string) old('course_id', $task?->course_id) === (string) $course->id)>
+                    {{ $course->code }} - {{ $course->name }}
+                </option>
+            @endforeach
+        </select>
+        @error('course_id') <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
+    </div>
 </div>

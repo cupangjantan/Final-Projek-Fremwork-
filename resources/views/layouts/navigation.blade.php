@@ -2,9 +2,7 @@
     $menu = [
         ['dashboard', 'dashboard', 'Dashboard'],
         ['calendar.index', 'calendar.*', 'Kalender'],
-        ['courses.index', 'courses.*', 'Mata Kuliah'],
-        ['schedules.index', 'schedules.*', 'Jadwal Kuliah'],
-        ['tasks.index', 'tasks.*', 'Tugas'],
+        ['perkuliahan.index', ['perkuliahan.*', 'courses.*', 'schedules.*', 'tasks.*'], 'Perkuliahan'],
         ['organizations.index', 'organizations.*', 'Organisasi'],
         ['events.index', 'events.*', 'Agenda'],
     ];

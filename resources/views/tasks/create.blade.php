@@ -3,6 +3,7 @@
 @section('title', 'Tambah Tugas')
 
 @section('content')
+<a href="{{ route('perkuliahan.index') }}" class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 mb-3">&larr; Kembali ke Perkuliahan</a>
 <h1 class="text-2xl font-bold mb-4">Tambah Tugas</h1>
 
 <form action="{{ route('tasks.store') }}" method="POST" class="bg-white rounded shadow p-6">
