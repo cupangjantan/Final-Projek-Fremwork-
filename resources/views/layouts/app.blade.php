@@ -30,5 +30,29 @@
                 {{ $slot }}
             </main>
         </div>
+        <script>
+            // Cegah tombol Back browser mendarat kembali di halaman form (/create atau /edit).
+            (function () {
+                const isFormPage = /\/(create|edit)\/?$/.test(location.pathname);
+                if (!isFormPage) return;
+
+                window.addEventListener('pageshow', (e) => {
+                    const nav = performance.getEntriesByType('navigation')[0];
+                    if (e.persisted || (nav && nav.type === 'back_forward')) {
+                        history.back();
+                    }
+                });
+
+                document.addEventListener('click', (e) => {
+                    const a = e.target.closest('a[href]');
+                    if (!a || e.defaultPrevented || e.button !== 0 || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    const url = new URL(a.href, location.origin);
+                    if (url.origin === location.origin) {
+                        e.preventDefault();
+                        location.replace(url.href);
+                    }
+                });
+            })();
+        </script>
     </body>
 </html>

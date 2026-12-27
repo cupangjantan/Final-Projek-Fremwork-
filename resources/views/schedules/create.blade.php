@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <a href="{{ route('perkuliahan.index') }}" class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 mb-2">&larr; Kembali ke Perkuliahan</a>
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('Tambah Jadwal Kuliah') }}
         </h2>
