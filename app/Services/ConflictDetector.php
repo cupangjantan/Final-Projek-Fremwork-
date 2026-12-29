@@ -15,6 +15,7 @@ use Illuminate\Support\Collection;
  */
 class ConflictDetector
 {
+    private const MAX_TASK_MINUTES = 10080;
     /**
      * @return Collection<string, Collection<int, array>>  key = tanggal Y-m-d
      */
@@ -84,7 +85,7 @@ class ConflictDetector
         }
 
         foreach ($this->incompleteTimedTasks($user, $today) as $t) {
-            $blockStart = CarbonImmutable::instance($t->deadline_at)->subMinutes($t->est_minutes);
+            $blockStart = CarbonImmutable::instance($t->deadline_at)->subMinutes(min($t->est_minutes, self::MAX_TASK_MINUTES));
             $blockEnd = CarbonImmutable::instance($t->deadline_at);
 
             for ($day = $blockStart->startOfDay()->max($today); $day->lte($blockEnd); $day = $day->addDay()) {
@@ -106,7 +107,7 @@ class ConflictDetector
         }
 
         $end = CarbonImmutable::parse($deadlineAt);
-        $start = $end->subMinutes($estMinutes);
+        $start = $end->subMinutes(min($estMinutes, self::MAX_TASK_MINUTES));
         $days = $this->forRange($user, $start->startOfDay(), $end->startOfDay());
         $conflicts = [];
 
@@ -159,7 +160,7 @@ class ConflictDetector
     private function taskBlockOnDay(Task $task, CarbonImmutable $day): ?array
     {
         $end = CarbonImmutable::instance($task->deadline_at);
-        $start = $end->subMinutes($task->est_minutes);
+        $start = $end->subMinutes(min($task->est_minutes, self::MAX_TASK_MINUTES));
         $range = $this->clipToDay($start, $end, $day);
 
         if (! $range) {

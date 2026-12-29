@@ -47,6 +47,14 @@ class TaskTest extends TestCase
             ->assertSessionHasErrors('priority');
     }
 
+    public function test_excessive_est_minutes_is_rejected(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/tasks', $this->payload(['est_minutes' => 10081]))
+            ->assertSessionHasErrors('est_minutes');
+    }
+
     public function test_user_cannot_view_another_users_task(): void
     {
         $owner = User::factory()->create();
@@ -89,8 +97,41 @@ class TaskTest extends TestCase
     public function test_overdue_task_is_flagged(): void
     {
         $task = Task::factory()->make(['deadline_at' => now()->subDay(), 'status' => 'belum']);
+        $finishedLate = Task::factory()->make([
+            'deadline_at'  => now()->subDays(2),
+            'status'       => 'selesai',
+            'completed_at' => now()->subDay(),
+        ]);
+        $finishedOnTime = Task::factory()->make([
+            'deadline_at'  => now()->subDay(),
+            'status'       => 'selesai',
+            'completed_at' => now()->subDays(2),
+        ]);
 
         $this->assertTrue($task->isOverdue());
+        $this->assertTrue($finishedLate->isOverdue());
+        $this->assertFalse($finishedOnTime->isOverdue());
+    }
+
+    public function test_overdue_scope_includes_tasks_finished_late(): void
+    {
+        $user = User::factory()->create();
+
+        Task::factory()->create(['user_id' => $user->id, 'deadline_at' => now()->subDay(), 'status' => 'belum']);
+        Task::factory()->create([
+            'user_id'      => $user->id,
+            'deadline_at'  => now()->subDays(2),
+            'status'       => 'selesai',
+            'completed_at' => now()->subDay(),
+        ]);
+        Task::factory()->create([
+            'user_id'      => $user->id,
+            'deadline_at'  => now()->subDay(),
+            'status'       => 'selesai',
+            'completed_at' => now()->subDays(2),
+        ]);
+
+        $this->assertSame(2, $user->tasks()->overdue()->count());
     }
 
     public function test_filter_by_priority_and_search(): void

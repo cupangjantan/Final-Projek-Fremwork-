@@ -41,7 +41,19 @@ class Task extends Model
 
     public function isOverdue(): bool
     {
-        return $this->status !== 'selesai' && $this->deadline_at->isPast();
+        if ($this->status === 'selesai') {
+            return $this->completed_at !== null && $this->completed_at->gt($this->deadline_at);
+        }
+
+        return $this->deadline_at->isPast();
+    }
+
+    public function scopeOverdue($query)
+    {
+        return $query->where(function ($q) {
+            $q->where(fn ($q) => $q->where('status', '!=', 'selesai')->where('deadline_at', '<', now()))
+              ->orWhere(fn ($q) => $q->where('status', 'selesai')->whereColumn('completed_at', '>', 'deadline_at'));
+        });
     }
 
     public function scopeFilter($query, array $filters)

@@ -87,7 +87,7 @@
                     <td class="p-3 text-right whitespace-nowrap">
                         <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:underline">Edit</a>
                         <form action="{{ route('tasks.destroy', $task) }}" method="POST" class="inline"
-                              onsubmit="return confirm('Hapus tugas ini?')">
+                              data-confirm="Hapus tugas ini?">
                             @csrf
                             @method('DELETE')
                             <button class="ml-2 text-red-600 hover:underline">Hapus</button>

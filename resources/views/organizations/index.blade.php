@@ -12,10 +12,6 @@
     <div class="py-8">
         <div class="mx-auto max-w-4xl space-y-4 sm:px-6 lg:px-8">
 
-            @if (session('success'))
-                <div class="rounded-md bg-green-100 px-4 py-3 text-sm text-green-800">{{ session('success') }}</div>
-            @endif
-
             <form method="GET" class="flex gap-2">
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari organisasi..."
                        class="w-full rounded-md border-gray-300 text-sm shadow-sm">
@@ -46,7 +42,7 @@
                                        class="text-indigo-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('organizations.destroy', $org) }}"
                                           class="ml-3 inline"
-                                          onsubmit="return confirm('Hapus organisasi ini beserta seluruh agendanya?')">
+                                          data-confirm="Hapus organisasi ini beserta seluruh agendanya?">
                                         @csrf @method('DELETE')
                                         <button class="text-red-600 hover:underline">Hapus</button>
                                     </form>

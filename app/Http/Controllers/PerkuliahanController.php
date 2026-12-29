@@ -73,7 +73,7 @@ class PerkuliahanController extends Controller
             'total'   => $totalTasks,
             'active'  => $totalTasks - $doneTasks,
             'done'    => $doneTasks,
-            'overdue' => $user->tasks()->where('status', '!=', 'selesai')->where('deadline_at', '<', now())->count(),
+            'overdue' => $user->tasks()->overdue()->count(),
             'percent' => $totalTasks > 0 ? (int) round($doneTasks / $totalTasks * 100) : 0,
         ];
 

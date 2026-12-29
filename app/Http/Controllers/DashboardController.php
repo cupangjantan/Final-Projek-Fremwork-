@@ -45,7 +45,7 @@ class DashboardController extends Controller
             'belum'      => (int) ($byStatus['belum'] ?? 0),
             'dikerjakan' => (int) ($byStatus['dikerjakan'] ?? 0),
             'selesai'    => $done,
-            'overdue'    => $user->tasks()->where('status', '!=', 'selesai')->where('deadline_at', '<', now())->count(),
+            'overdue'    => $user->tasks()->overdue()->count(),
             'percent'    => $total > 0 ? (int) round($done / $total * 100) : 0,
         ];
 

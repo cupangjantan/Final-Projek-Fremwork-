@@ -27,7 +27,7 @@
 
         <div>
             <label class="block font-medium mb-1">Estimasi pengerjaan (menit)</label>
-            <input type="number" name="est_minutes" min="1" value="{{ old('est_minutes', $task?->est_minutes) }}" class="{{ $input }}">
+            <input type="number" name="est_minutes" min="1" max="10080" value="{{ old('est_minutes', $task?->est_minutes) }}" class="{{ $input }}">
             @error('est_minutes') <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
         </div>
 

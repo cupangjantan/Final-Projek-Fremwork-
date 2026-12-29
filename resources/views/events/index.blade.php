@@ -12,10 +12,6 @@
     <div class="py-8">
         <div class="mx-auto max-w-5xl space-y-4 sm:px-6 lg:px-8">
 
-            @if (session('success'))
-                <div class="rounded-md bg-green-100 px-4 py-3 text-sm text-green-800">{{ session('success') }}</div>
-            @endif
-
             <form method="GET" class="grid gap-2 sm:grid-cols-5">
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari kegiatan..."
                        class="rounded-md border-gray-300 text-sm shadow-sm sm:col-span-2">
@@ -59,7 +55,7 @@
                                 <td class="whitespace-nowrap px-4 py-3 text-right">
                                     <a href="{{ route('events.edit', $event) }}" class="text-indigo-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('events.destroy', $event) }}" class="ml-3 inline"
-                                          onsubmit="return confirm('Hapus agenda ini?')">
+                                          data-confirm="Hapus agenda ini?">
                                         @csrf @method('DELETE')
                                         <button class="text-red-600 hover:underline">Hapus</button>
                                     </form>

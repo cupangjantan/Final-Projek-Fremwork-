@@ -14,12 +14,6 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            @if (session('success'))
-                <div class="p-4 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     @if ($schedules->isEmpty())
@@ -70,7 +64,7 @@
                                                     Edit
                                                 </a>
                                                 <form action="{{ route('schedules.destroy', $schedule) }}" method="POST" class="inline"
-                                                    onsubmit="return confirm('Yakin ingin menghapus jadwal ini?')">
+                                                    data-confirm="Yakin ingin menghapus jadwal ini?">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit"

@@ -109,7 +109,7 @@
                                             Edit
                                         </a>
                                         <form action="{{ route('schedules.destroy', $schedule) }}" method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus jadwal ini?')">
+                                              data-confirm="Yakin ingin menghapus jadwal ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="px-3 py-1 rounded-full bg-white border border-gray-200 font-medium text-red-600 hover:bg-red-50">

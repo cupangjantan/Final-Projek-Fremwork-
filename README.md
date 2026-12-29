@@ -110,4 +110,7 @@ docs                   Sketsa desain dan alur aplikasi
 
 ## Tim
 
-Dikerjakan oleh kelompok PWBF. Tambahkan nama dan NIM anggota di sini.
+Dikerjakan oleh kelompok PWBF yang beranggotakan:
+1. Galeh Akbar Amando (L200240267)
+2. Galih Arteleri Widhianto (L200240280)
+3. Yahya Hafid Aslam (L200240281)
